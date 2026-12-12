@@ -1,0 +1,198 @@
+import { useEffect, useState } from 'react';
+import { api } from './api/client';
+import { useAuth } from './context/AuthContext';
+import Navbar from './components/Navbar';
+import AuthModal from './components/AuthModal';
+import EventFilters from './components/EventFilters';
+import EventCard from './components/EventCard';
+import MyBookings from './components/MyBookings';
+import AdminConsole from './components/AdminConsole';
+
+const INITIAL_FILTERS = {
+  name: '',
+  venue: '',
+  category: '',
+  min_price: '',
+  max_price: '',
+};
+
+export default function App() {
+  const { user } = useAuth();
+  const [activeTab, setActiveTab] = useState('events');
+  const [authOpen, setAuthOpen] = useState(false);
+  const [events, setEvents] = useState([]);
+  const [bookings, setBookings] = useState([]);
+  const [filters, setFilters] = useState(INITIAL_FILTERS);
+  const [loadingEvents, setLoadingEvents] = useState(true);
+  const [loadingBookings, setLoadingBookings] = useState(false);
+  const [toast, setToast] = useState(null);
+
+  const notify = (message, type = 'success') => {
+    setToast({ message, type });
+    setTimeout(() => setToast(null), 4000);
+  };
+
+  const fetchEvents = async () => {
+    setLoadingEvents(true);
+    try {
+      const data = await api.listEvents();
+      setEvents(data);
+    } catch (err) {
+      notify(err.message, 'error');
+    } finally {
+      setLoadingEvents(false);
+    }
+  };
+
+  const handleSearch = async () => {
+    setLoadingEvents(true);
+    try {
+      const data = await api.searchEvents(filters);
+      setEvents(data);
+    } catch (err) {
+      notify(err.message, 'error');
+    } finally {
+      setLoadingEvents(false);
+    }
+  };
+
+  const handleReset = () => {
+    setFilters(INITIAL_FILTERS);
+    fetchEvents();
+  };
+
+  const fetchBookings = async () => {
+    if (!user) return;
+    setLoadingBookings(true);
+    try {
+      const data = await api.getMyBookings();
+      setBookings(data);
+    } catch (err) {
+      notify(err.message, 'error');
+    } finally {
+      setLoadingBookings(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchEvents();
+  }, []);
+
+  useEffect(() => {
+    if (activeTab === 'bookings' && user) {
+      fetchBookings();
+    }
+  }, [activeTab, user]);
+
+  const handleBook = async (eventId, tickets) => {
+    try {
+      await api.bookTickets(eventId, tickets);
+      notify(`Successfully booked ${tickets} ticket(s)!`);
+      await fetchEvents();
+    } catch (err) {
+      notify(err.message, 'error');
+    }
+  };
+
+  const handleCancelBooking = async (bookingId) => {
+    try {
+      await api.cancelBooking(bookingId);
+      notify('Booking cancelled and seats restored.');
+      await fetchBookings();
+      await fetchEvents();
+    } catch (err) {
+      notify(err.message, 'error');
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-50">
+      <Navbar activeTab={activeTab} setActiveTab={setActiveTab} onOpenAuth={() => setAuthOpen(true)} />
+
+      {toast && (
+        <div className="fixed bottom-5 right-5 z-50">
+          <div
+            className={`rounded-xl px-4 py-3 text-sm font-medium text-white shadow-lg ${
+              toast.type === 'error' ? 'bg-red-600' : 'bg-emerald-600'
+            }`}
+          >
+            {toast.message}
+          </div>
+        </div>
+      )}
+
+      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+        {activeTab === 'events' && (
+          <div className="space-y-6">
+            <div>
+              <h1 className="text-2xl font-bold tracking-tight text-slate-900">Upcoming Events</h1>
+              <p className="text-sm text-slate-500">
+                Discover concerts, conferences, sports, and theatre near you.
+              </p>
+            </div>
+
+            <EventFilters
+              filters={filters}
+              setFilters={setFilters}
+              onSearch={handleSearch}
+              onReset={handleReset}
+            />
+
+            {loadingEvents ? (
+              <p className="py-12 text-center text-sm text-slate-500">Loading events...</p>
+            ) : events.length === 0 ? (
+              <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
+                <p className="font-medium text-slate-700">No events found</p>
+                <p className="text-sm text-slate-500">
+                  Try adjusting your search filters or check back later.
+                </p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {events.map((ev) => (
+                  <EventCard
+                    key={ev.id}
+                    event={ev}
+                    user={user}
+                    onBook={handleBook}
+                    onRequireAuth={() => setAuthOpen(true)}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {activeTab === 'bookings' && (
+          <div className="space-y-6">
+            <div>
+              <h1 className="text-2xl font-bold tracking-tight text-slate-900">My Bookings</h1>
+              <p className="text-sm text-slate-500">
+                View your confirmed and cancelled ticket reservations.
+              </p>
+            </div>
+            <MyBookings
+              bookings={bookings}
+              onCancel={handleCancelBooking}
+              loading={loadingBookings}
+            />
+          </div>
+        )}
+
+        {activeTab === 'admin' && user?.role === 'admin' && (
+          <div className="space-y-6">
+            <div>
+              <h1 className="text-2xl font-bold tracking-tight text-slate-900">Admin Console</h1>
+              <p className="text-sm text-slate-500">
+                Create, update, delete events, and manage seat inventory.
+              </p>
+            </div>
+            <AdminConsole events={events} onRefresh={fetchEvents} notify={notify} />
+          </div>
+        )}
+      </main>
+
+      <AuthModal isOpen={authOpen} onClose={() => setAuthOpen(false)} />
+    </div>
+  );
+}
