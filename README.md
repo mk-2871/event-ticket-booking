@@ -2,6 +2,8 @@
 
 An end-to-end full-stack **Event Ticket Booking System** built for the **Incubyte Software Craftsperson TDD Kata**, featuring a **FastAPI + SQLAlchemy + JWT** backend and a **React + Tailwind CSS** frontend.
 
+Live Site Link : https://event-ticket-booking-frontend-indol.vercel.app/
+
 ## Architecture
 
 ```
