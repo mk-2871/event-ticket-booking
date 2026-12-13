@@ -32,6 +32,11 @@ export default function EventCard({ event, user, currencySymbol, onBook, onRequi
             <Tag className="h-3 w-3" />
             {event.category}
           </span>
+          {!isPast && !isSoldOut && event.seats_available <= 10 && (
+            <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-700">
+              🔥 Filling Fast
+            </span>
+          )}
           <span className="font-mono text-xs text-slate-400">{event.event_code}</span>
         </div>
 

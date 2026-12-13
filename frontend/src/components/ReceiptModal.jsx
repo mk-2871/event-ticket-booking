@@ -38,7 +38,7 @@ export default function ReceiptModal({ booking, currencySymbol, onClose }) {
         <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-2 text-emerald-700">
             <CheckCircle2 className="h-5 w-5" />
-            <h2 className="text-lg font-bold text-slate-900">Booking Receipt</h2>
+            <h2 className="text-lg font-bold text-slate-900">You&apos;re Going! 🎉</h2>
           </div>
           <button onClick={onClose} className="rounded-lg p-1 text-slate-400 hover:bg-slate-100">
             <X className="h-5 w-5" />

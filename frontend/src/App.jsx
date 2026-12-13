@@ -168,6 +168,39 @@ export default function App() {
               onReset={handleReset}
             />
 
+            <div className="flex flex-wrap gap-2">
+              {[
+                { label: '✨ All Vibes', value: '' },
+                { label: '🎵 Concerts', value: 'concert' },
+                { label: '🎤 Conferences', value: 'conference' },
+                { label: '🏆 Sports', value: 'sports' },
+                { label: '🎭 Theatre', value: 'theatre' },
+              ].map((pill) => (
+                <button
+                  key={pill.value || 'all'}
+                  type="button"
+                  onClick={async () => {
+                    const next = { ...filters, category: pill.value };
+                    setFilters(next);
+                    setLoadingEvents(true);
+                    try {
+                      const data = pill.value ? await api.searchEvents(next) : await api.listEvents();
+                      setEvents(data);
+                    } finally {
+                      setLoadingEvents(false);
+                    }
+                  }}
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                    filters.category === pill.value
+                      ? 'bg-indigo-600 text-white shadow-sm'
+                      : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+                  }`}
+                >
+                  {pill.label}
+                </button>
+              ))}
+            </div>
+
             {loadingEvents ? (
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {[1, 2, 3].map((n) => (
