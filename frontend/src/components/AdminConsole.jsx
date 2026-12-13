@@ -87,6 +87,37 @@ export default function AdminConsole({ events, onRefresh, notify }) {
 
   return (
     <div className="space-y-8">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            Total Events
+          </p>
+          <p className="mt-1 text-2xl font-bold text-slate-900">{events.length}</p>
+        </div>
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            Available Seats
+          </p>
+          <p className="mt-1 text-2xl font-bold text-indigo-600">
+            {events.reduce((sum, ev) => sum + Number(ev.seats_available || 0), 0)}
+          </p>
+        </div>
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            Avg Ticket Price
+          </p>
+          <p className="mt-1 text-2xl font-bold text-emerald-600">
+            ₹
+            {events.length
+              ? (
+                  events.reduce((sum, ev) => sum + Number(ev.ticket_price || 0), 0) /
+                  events.length
+                ).toFixed(2)
+              : '0.00'}
+          </p>
+        </div>
+      </div>
+
       <form
         onSubmit={handleSubmit}
         className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"

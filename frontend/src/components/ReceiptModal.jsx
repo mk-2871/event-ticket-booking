@@ -82,6 +82,32 @@ export default function ReceiptModal({ booking, currencySymbol, onClose }) {
           </div>
         </div>
 
+        <div className="mt-4 flex items-center justify-between rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-3">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              Digital Entry Pass
+            </p>
+            <p className="font-mono text-xs font-bold text-slate-800">
+              {booking.event.event_code} • #{booking.id}
+            </p>
+          </div>
+          <svg
+            width="48"
+            height="48"
+            viewBox="0 0 24 24"
+            fill="none"
+            className="rounded bg-white p-1 text-slate-900 shadow-sm"
+          >
+            <rect x="2" y="2" width="7" height="7" stroke="currentColor" strokeWidth="2" />
+            <rect x="15" y="2" width="7" height="7" stroke="currentColor" strokeWidth="2" />
+            <rect x="2" y="15" width="7" height="7" stroke="currentColor" strokeWidth="2" />
+            <rect x="12" y="12" width="3" height="3" fill="currentColor" />
+            <rect x="17" y="17" width="5" height="5" fill="currentColor" />
+            <rect x="12" y="17" width="3" height="5" fill="currentColor" />
+            <rect x="17" y="12" width="5" height="3" fill="currentColor" />
+          </svg>
+        </div>
+
         <div className="mt-4 flex gap-3">
           <button
             onClick={downloadReceipt}
