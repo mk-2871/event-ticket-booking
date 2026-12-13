@@ -85,7 +85,9 @@ def book_event_tickets(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    return booking_service.book_tickets(db, current_user, event_id, payload.tickets)
+    return booking_service.book_tickets(
+        db, current_user, event_id, payload.tickets, payload.payment_method
+    )
 
 
 @router.post("/{event_id}/add-seats", response_model=EventResponse)

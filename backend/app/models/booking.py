@@ -14,6 +14,9 @@ class Booking(Base):
     total_price = Column(Numeric(10, 2), nullable=False)
     booked_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
     status = Column(String(20), nullable=False, default="confirmed")
+    payment_method = Column(String(32), nullable=False, default="demo_card")
+    payment_reference = Column(String(64), nullable=True)
+    payment_status = Column(String(20), nullable=False, default="paid")
 
     event = relationship("Event")
     user = relationship("User")

@@ -54,8 +54,11 @@ export const api = {
   deleteEvent: (id) => request(`/api/events/${id}`, { method: 'DELETE' }),
   addSeats: (id, seats) =>
     request(`/api/events/${id}/add-seats`, { method: 'POST', body: JSON.stringify({ seats }) }),
-  bookTickets: (id, tickets) =>
-    request(`/api/events/${id}/book`, { method: 'POST', body: JSON.stringify({ tickets }) }),
+  bookTickets: (id, tickets, payment_method = 'demo_card') =>
+    request(`/api/events/${id}/book`, {
+      method: 'POST',
+      body: JSON.stringify({ tickets, payment_method }),
+    }),
 
   getMyBookings: () => request('/api/bookings/me'),
   cancelBooking: (id) => request(`/api/bookings/${id}/cancel`, { method: 'POST' }),

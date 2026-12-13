@@ -1,3 +1,4 @@
+import uuid
 from datetime import datetime, timezone
 from decimal import Decimal
 
@@ -16,7 +17,13 @@ def _ensure_aware_utc(dt: datetime) -> datetime:
     return dt.astimezone(timezone.utc)
 
 
-def book_tickets(db: Session, user: User, event_id: int, tickets: int) -> Booking:
+def book_tickets(
+    db: Session,
+    user: User,
+    event_id: int,
+    tickets: int,
+    payment_method: str = "demo_card",
+) -> Booking:
     if tickets < 1:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -48,12 +55,16 @@ def book_tickets(db: Session, user: User, event_id: int, tickets: int) -> Bookin
         )
 
     total_price = Decimal(event.ticket_price) * tickets
+    payment_ref = f"PAY-{uuid.uuid4().hex[:10].upper()}"
     booking = Booking(
         user_id=user.id,
         event_id=event_id,
         tickets_count=tickets,
         total_price=total_price,
         status="confirmed",
+        payment_method=payment_method,
+        payment_reference=payment_ref,
+        payment_status="paid",
     )
     db.add(booking)
     db.commit()

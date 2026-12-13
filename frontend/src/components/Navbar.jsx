@@ -1,7 +1,13 @@
 import { Ticket, LogOut, ShieldCheck, Calendar, User as UserIcon } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
-export default function Navbar({ activeTab, setActiveTab, onOpenAuth }) {
+export default function Navbar({
+  activeTab,
+  setActiveTab,
+  onOpenAuth,
+  currency,
+  setCurrency,
+}) {
   const { user, logoutSession } = useAuth();
 
   return (
@@ -65,6 +71,14 @@ export default function Navbar({ activeTab, setActiveTab, onOpenAuth }) {
         </nav>
 
         <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setCurrency((c) => (c === 'INR' ? 'USD' : 'INR'))}
+            title="Switch currency"
+            className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+          >
+            {currency === 'INR' ? '₹ INR' : '$ USD'}
+          </button>
           {user ? (
             <div className="flex items-center gap-2">
               <div className="hidden text-right sm:block">

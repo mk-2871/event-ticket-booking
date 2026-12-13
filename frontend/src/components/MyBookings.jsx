@@ -1,6 +1,6 @@
-import { Calendar, MapPin, Ticket, XCircle } from 'lucide-react';
+import { Calendar, MapPin, Ticket, XCircle, FileText } from 'lucide-react';
 
-export default function MyBookings({ bookings, onCancel, loading }) {
+export default function MyBookings({ bookings, currencySymbol, onCancel, onViewReceipt, loading }) {
   if (loading) {
     return <p className="py-10 text-center text-sm text-slate-500">Loading your bookings...</p>;
   }
@@ -62,9 +62,18 @@ export default function MyBookings({ bookings, onCancel, loading }) {
                   {b.tickets_count} {b.tickets_count === 1 ? 'ticket' : 'tickets'}
                 </p>
                 <p className="text-lg font-bold text-slate-900">
-                  ${Number(b.total_price).toFixed(2)}
+                  {currencySymbol}
+                  {Number(b.total_price).toFixed(2)}
                 </p>
               </div>
+
+              <button
+                onClick={() => onViewReceipt(b)}
+                className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              >
+                <FileText className="h-4 w-4" />
+                <span>Receipt</span>
+              </button>
 
               {canCancel && (
                 <button

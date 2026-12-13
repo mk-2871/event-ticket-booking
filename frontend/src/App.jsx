@@ -7,6 +7,8 @@ import EventFilters from './components/EventFilters';
 import EventCard from './components/EventCard';
 import MyBookings from './components/MyBookings';
 import AdminConsole from './components/AdminConsole';
+import PaymentModal from './components/PaymentModal';
+import ReceiptModal from './components/ReceiptModal';
 
 const INITIAL_FILTERS = {
   name: '',
@@ -28,6 +30,11 @@ export default function App() {
   const [loadingEvents, setLoadingEvents] = useState(true);
   const [loadingBookings, setLoadingBookings] = useState(false);
   const [toast, setToast] = useState(null);
+  const [currency, setCurrency] = useState('INR');
+  const [checkout, setCheckout] = useState(null);
+  const [receiptBooking, setReceiptBooking] = useState(null);
+
+  const currencySymbol = currency === 'INR' ? '₹' : '$';
 
   const notify = (message, type = 'success') => {
     setToast({ message, type });
@@ -87,9 +94,17 @@ export default function App() {
   }, [activeTab, user]);
 
   const handleBook = async (eventId, tickets) => {
+    const ev = events.find((e) => e.id === eventId);
+    if (ev) {
+      setCheckout({ event: ev, tickets });
+    }
+  };
+
+  const handleConfirmPayment = async (eventId, tickets, paymentMethod) => {
     try {
-      await api.bookTickets(eventId, tickets);
-      notify(`Successfully booked ${tickets} ticket(s)!`);
+      const booking = await api.bookTickets(eventId, tickets, paymentMethod);
+      notify(`Payment successful! Booked ${tickets} ticket(s).`);
+      setReceiptBooking(booking);
       await fetchEvents();
     } catch (err) {
       notify(err.message, 'error');
@@ -109,7 +124,13 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-slate-50">
-      <Navbar activeTab={activeTab} setActiveTab={setActiveTab} onOpenAuth={() => setAuthOpen(true)} />
+      <Navbar
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
+        onOpenAuth={() => setAuthOpen(true)}
+        currency={currency}
+        setCurrency={setCurrency}
+      />
 
       {toast && (
         <div className="fixed bottom-5 right-5 z-50">
@@ -156,6 +177,7 @@ export default function App() {
                     key={ev.id}
                     event={ev}
                     user={user}
+                    currencySymbol={currencySymbol}
                     onBook={handleBook}
                     onRequireAuth={() => setAuthOpen(true)}
                   />
@@ -175,7 +197,9 @@ export default function App() {
             </div>
             <MyBookings
               bookings={bookings}
+              currencySymbol={currencySymbol}
               onCancel={handleCancelBooking}
+              onViewReceipt={(b) => setReceiptBooking(b)}
               loading={loadingBookings}
             />
           </div>
@@ -195,6 +219,19 @@ export default function App() {
       </main>
 
       <AuthModal isOpen={authOpen} onClose={() => setAuthOpen(false)} />
+      <PaymentModal
+        isOpen={Boolean(checkout)}
+        event={checkout?.event}
+        tickets={checkout?.tickets || 1}
+        currencySymbol={currencySymbol}
+        onClose={() => setCheckout(null)}
+        onConfirmPayment={handleConfirmPayment}
+      />
+      <ReceiptModal
+        booking={receiptBooking}
+        currencySymbol={currencySymbol}
+        onClose={() => setReceiptBooking(null)}
+      />
     </div>
   );
 }
