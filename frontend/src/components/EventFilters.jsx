@@ -15,7 +15,7 @@ export default function EventFilters({ filters, setFilters, onSearch, onReset })
       }}
       className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
     >
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <input
           type="text"
           placeholder="Search event name..."
@@ -41,25 +41,41 @@ export default function EventFilters({ filters, setFilters, onSearch, onReset })
             </option>
           ))}
         </select>
-        <input
-          type="number"
-          min="0"
-          step="0.01"
-          placeholder="Min price ($)"
-          value={filters.min_price}
-          onChange={(e) => handleChange('min_price', e.target.value)}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
-        />
-        <input
-          type="number"
-          min="0"
-          step="0.01"
-          placeholder="Max price ($)"
-          value={filters.max_price}
-          onChange={(e) => handleChange('max_price', e.target.value)}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
-        />
         <div className="flex gap-2">
+          <input
+            type="number"
+            min="0"
+            step="0.01"
+            placeholder="Min $"
+            value={filters.min_price}
+            onChange={(e) => handleChange('min_price', e.target.value)}
+            className="w-1/2 rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+          />
+          <input
+            type="number"
+            min="0"
+            step="0.01"
+            placeholder="Max $"
+            value={filters.max_price}
+            onChange={(e) => handleChange('max_price', e.target.value)}
+            className="w-1/2 rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+          />
+        </div>
+        <input
+          type="datetime-local"
+          aria-label="Start date"
+          value={filters.start_date}
+          onChange={(e) => handleChange('start_date', e.target.value)}
+          className="rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+        />
+        <input
+          type="datetime-local"
+          aria-label="End date"
+          value={filters.end_date}
+          onChange={(e) => handleChange('end_date', e.target.value)}
+          className="rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+        />
+        <div className="flex gap-2 sm:col-span-2">
           <button
             type="submit"
             className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white hover:bg-indigo-700"

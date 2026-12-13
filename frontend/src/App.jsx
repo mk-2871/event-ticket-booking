@@ -14,6 +14,8 @@ const INITIAL_FILTERS = {
   category: '',
   min_price: '',
   max_price: '',
+  start_date: '',
+  end_date: '',
 };
 
 export default function App() {

@@ -54,10 +54,10 @@ Open `http://localhost:5173`.
 cd backend
 .venv/bin/pytest -v --cov=app
 ```
-Covers:
-- User registration, duplicate email rejection (`409`), invalid email (`422`), and JWT login (`test_auth.py`)
-- Admin-only event CRUD, unique `event_code` enforcement (`409`), upcoming event listing, and multi-parameter search (`test_events.py`)
-- Atomic ticket booking, invalid quantity/past-event rejection, price snapshot at booking time, admin seat additions, owner-only cancellation (`403`), and double-cancel prevention (`test_bookings.py`)
+**Latest Test Report:** `19 passed in 15.80s` | **Total Coverage:** `94%`
+- `tests/test_auth.py` (5 passed): User registration, duplicate email rejection (`409`), invalid email (`422`), JWT login, wrong password (`401`)
+- `tests/test_events.py` (7 passed): Admin-only event CRUD, unique `event_code` enforcement (`409`), upcoming event listing, and multi-parameter search
+- `tests/test_bookings.py` (7 passed): Atomic ticket booking, invalid quantity/past-event rejection, price snapshot at booking time, admin seat additions, owner-only cancellation (`403`), double-cancel prevention, and seat restoration
 
 ## UI Screenshots
 > Add screenshots of the Events Catalog, My Bookings, and Admin Console views here after running locally.
