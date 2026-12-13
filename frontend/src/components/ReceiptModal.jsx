@@ -1,6 +1,7 @@
 import { Download, Printer, X, CheckCircle2 } from 'lucide-react';
+import { formatPrice } from '../utils/currency';
 
-export default function ReceiptModal({ booking, currencySymbol, onClose }) {
+export default function ReceiptModal({ booking, currency, onClose }) {
   if (!booking) return null;
 
   const downloadReceipt = () => {
@@ -18,7 +19,7 @@ export default function ReceiptModal({ booking, currencySymbol, onClose }) {
       `Venue            : ${booking.event.venue}`,
       `Event Date       : ${new Date(booking.event.date_and_time).toLocaleString()}`,
       `Tickets          : ${booking.tickets_count}`,
-      `Total Paid       : ${currencySymbol}${Number(booking.total_price).toFixed(2)}`,
+      `Total Paid       : ${formatPrice(booking.total_price, currency)}`,
       `Booked At        : ${new Date(booking.booked_at).toLocaleString()}`,
       '========================================',
     ].join('\n');
@@ -75,10 +76,7 @@ export default function ReceiptModal({ booking, currencySymbol, onClose }) {
           </div>
           <div className="flex justify-between border-t border-slate-200 pt-2 text-base font-bold text-slate-900">
             <span>Total Paid</span>
-            <span>
-              {currencySymbol}
-              {Number(booking.total_price).toFixed(2)}
-            </span>
+            <span>{formatPrice(booking.total_price, currency)}</span>
           </div>
         </div>
 

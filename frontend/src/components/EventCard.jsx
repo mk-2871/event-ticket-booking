@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Calendar, MapPin, Users, Tag } from 'lucide-react';
+import { formatPrice } from '../utils/currency';
 
-export default function EventCard({ event, user, currencySymbol, onBook, onRequireAuth }) {
+export default function EventCard({ event, user, currency, onBook, onRequireAuth }) {
   const [tickets, setTickets] = useState(1);
   const [loading, setLoading] = useState(false);
 
@@ -68,8 +69,7 @@ export default function EventCard({ event, user, currencySymbol, onBook, onRequi
         <div className="mb-3 flex items-baseline justify-between">
           <span className="text-xs font-medium uppercase text-slate-400">Ticket Price</span>
           <span className="text-xl font-bold text-slate-900">
-            {currencySymbol}
-            {Number(event.ticket_price).toFixed(2)}
+            {formatPrice(event.ticket_price, currency)}
           </span>
         </div>
 

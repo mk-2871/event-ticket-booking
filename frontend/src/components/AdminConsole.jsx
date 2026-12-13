@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Plus, Trash2, Edit3, PlusCircle } from 'lucide-react';
 import { api } from '../api/client';
+import { formatPrice } from '../utils/currency';
 
 const INITIAL_FORM = {
   event_code: '',
@@ -12,7 +13,7 @@ const INITIAL_FORM = {
   seats_available: '',
 };
 
-export default function AdminConsole({ events, onRefresh, notify }) {
+export default function AdminConsole({ events, currency, onRefresh, notify }) {
   const [form, setForm] = useState(INITIAL_FORM);
   const [editingId, setEditingId] = useState(null);
   const [seatInputs, setSeatInputs] = useState({});
@@ -107,13 +108,12 @@ export default function AdminConsole({ events, onRefresh, notify }) {
             Avg Ticket Price
           </p>
           <p className="mt-1 text-2xl font-bold text-emerald-600">
-            ₹
-            {events.length
-              ? (
-                  events.reduce((sum, ev) => sum + Number(ev.ticket_price || 0), 0) /
-                  events.length
-                ).toFixed(2)
-              : '0.00'}
+            {formatPrice(
+              events.length
+                ? events.reduce((sum, ev) => sum + Number(ev.ticket_price || 0), 0) / events.length
+                : 0,
+              currency
+            )}
           </p>
         </div>
       </div>
@@ -231,7 +231,7 @@ export default function AdminConsole({ events, onRefresh, notify }) {
                   <td className="px-4 py-3 text-slate-600">
                     {new Date(ev.date_and_time).toLocaleDateString()}
                   </td>
-                  <td className="px-4 py-3 font-medium">${Number(ev.ticket_price).toFixed(2)}</td>
+                  <td className="px-4 py-3 font-medium">{formatPrice(ev.ticket_price, currency)}</td>
                   <td className="px-4 py-3">{ev.seats_available}</td>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-1">

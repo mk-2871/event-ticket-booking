@@ -34,8 +34,6 @@ export default function App() {
   const [checkout, setCheckout] = useState(null);
   const [receiptBooking, setReceiptBooking] = useState(null);
 
-  const currencySymbol = currency === 'INR' ? '₹' : '$';
-
   const notify = (message, type = 'success') => {
     setToast({ message, type });
     setTimeout(() => setToast(null), 4000);
@@ -231,7 +229,7 @@ export default function App() {
                     key={ev.id}
                     event={ev}
                     user={user}
-                    currencySymbol={currencySymbol}
+                    currency={currency}
                     onBook={handleBook}
                     onRequireAuth={() => setAuthOpen(true)}
                   />
@@ -251,7 +249,7 @@ export default function App() {
             </div>
             <MyBookings
               bookings={bookings}
-              currencySymbol={currencySymbol}
+              currency={currency}
               onCancel={handleCancelBooking}
               onViewReceipt={(b) => setReceiptBooking(b)}
               loading={loadingBookings}
@@ -267,7 +265,7 @@ export default function App() {
                 Create, update, delete events, and manage seat inventory.
               </p>
             </div>
-            <AdminConsole events={events} onRefresh={fetchEvents} notify={notify} />
+            <AdminConsole events={events} currency={currency} onRefresh={fetchEvents} notify={notify} />
           </div>
         )}
       </main>
@@ -277,13 +275,13 @@ export default function App() {
         isOpen={Boolean(checkout)}
         event={checkout?.event}
         tickets={checkout?.tickets || 1}
-        currencySymbol={currencySymbol}
+        currency={currency}
         onClose={() => setCheckout(null)}
         onConfirmPayment={handleConfirmPayment}
       />
       <ReceiptModal
         booking={receiptBooking}
-        currencySymbol={currencySymbol}
+        currency={currency}
         onClose={() => setReceiptBooking(null)}
       />
     </div>

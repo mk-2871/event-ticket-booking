@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CreditCard, Smartphone, Building2, X, Lock } from 'lucide-react';
+import { formatPrice } from '../utils/currency';
 
 const METHODS = [
   { id: 'upi', label: 'UPI (Demo)', icon: Smartphone, hint: 'Instant demo UPI approval' },
@@ -11,7 +12,7 @@ export default function PaymentModal({
   isOpen,
   event,
   tickets,
-  currencySymbol,
+  currency,
   onClose,
   onConfirmPayment,
 }) {
@@ -46,15 +47,11 @@ export default function PaymentModal({
         <div className="mb-4 rounded-xl bg-slate-50 p-4 text-sm">
           <p className="font-semibold text-slate-900">{event.name}</p>
           <p className="text-slate-500">
-            {tickets} {tickets === 1 ? 'ticket' : 'tickets'} × {currencySymbol}
-            {Number(event.ticket_price).toFixed(2)}
+            {tickets} {tickets === 1 ? 'ticket' : 'tickets'} × {formatPrice(event.ticket_price, currency)}
           </p>
           <div className="mt-2 flex items-center justify-between border-t border-slate-200 pt-2 text-base font-bold text-slate-900">
             <span>Total Payable</span>
-            <span>
-              {currencySymbol}
-              {total.toFixed(2)}
-            </span>
+            <span>{formatPrice(total, currency)}</span>
           </div>
         </div>
 
@@ -101,7 +98,7 @@ export default function PaymentModal({
             <span>
               {processing
                 ? 'Processing Demo Payment...'
-                : `Pay ${currencySymbol}${total.toFixed(2)} & Confirm`}
+                : `Pay ${formatPrice(total, currency)} & Confirm`}
             </span>
           </button>
         </form>

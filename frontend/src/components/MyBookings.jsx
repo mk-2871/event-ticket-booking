@@ -1,6 +1,7 @@
 import { Calendar, MapPin, Ticket, XCircle, FileText } from 'lucide-react';
+import { formatPrice } from '../utils/currency';
 
-export default function MyBookings({ bookings, currencySymbol, onCancel, onViewReceipt, loading }) {
+export default function MyBookings({ bookings, currency, onCancel, onViewReceipt, loading }) {
   if (loading) {
     return <p className="py-10 text-center text-sm text-slate-500">Loading your bookings...</p>;
   }
@@ -62,8 +63,7 @@ export default function MyBookings({ bookings, currencySymbol, onCancel, onViewR
                   {b.tickets_count} {b.tickets_count === 1 ? 'ticket' : 'tickets'}
                 </p>
                 <p className="text-lg font-bold text-slate-900">
-                  {currencySymbol}
-                  {Number(b.total_price).toFixed(2)}
+                  {formatPrice(b.total_price, currency)}
                 </p>
               </div>
 
