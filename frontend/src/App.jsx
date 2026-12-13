@@ -147,11 +147,18 @@ export default function App() {
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         {activeTab === 'events' && (
           <div className="space-y-6">
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight text-slate-900">Upcoming Events</h1>
-              <p className="text-sm text-slate-500">
-                Discover concerts, conferences, sports, and theatre near you.
-              </p>
+            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-600 p-6 text-white shadow-lg sm:p-8">
+              <div className="relative z-10 max-w-2xl">
+                <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider backdrop-blur-sm">
+                  Live Experiences
+                </span>
+                <h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
+                  Discover & Book Unforgettable Events
+                </h1>
+                <p className="mt-2 text-sm text-indigo-100 sm:text-base">
+                  Instant seat reservation, demo UPI/card checkout, and downloadable receipts.
+                </p>
+              </div>
             </div>
 
             <EventFilters
@@ -162,7 +169,21 @@ export default function App() {
             />
 
             {loadingEvents ? (
-              <p className="py-12 text-center text-sm text-slate-500">Loading events...</p>
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {[1, 2, 3].map((n) => (
+                  <div
+                    key={n}
+                    className="h-72 animate-pulse rounded-2xl border border-slate-200 bg-white p-5"
+                  >
+                    <div className="mb-4 h-5 w-24 rounded-full bg-slate-200" />
+                    <div className="mb-3 h-6 w-3/4 rounded bg-slate-200" />
+                    <div className="space-y-2">
+                      <div className="h-4 w-1/2 rounded bg-slate-100" />
+                      <div className="h-4 w-2/3 rounded bg-slate-100" />
+                    </div>
+                  </div>
+                ))}
+              </div>
             ) : events.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
                 <p className="font-medium text-slate-700">No events found</p>
