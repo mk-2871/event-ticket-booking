@@ -61,9 +61,6 @@ cd backend
 - `tests/test_events.py` (7 passed): Admin-only event CRUD, unique `event_code` enforcement (`409`), upcoming event listing, and multi-parameter search
 - `tests/test_bookings.py` (7 passed): Atomic ticket booking, invalid quantity/past-event rejection, price snapshot at booking time, admin seat additions, owner-only cancellation (`403`), double-cancel prevention, and seat restoration
 
-## UI Screenshots
-> Add screenshots of the Events Catalog, My Bookings, and Admin Console views here after running locally.
-
 ## My AI Usage
 - **Tools Used:** Antigravity AI
 - **Design & Architecture:** Used AI to structure the clean separation between FastAPI routers, service-layer business logic, SQLAlchemy models, and Pydantic schemas.
